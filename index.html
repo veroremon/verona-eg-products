@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verona.Eg - Products</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fdfcf7;
+      color: #3a3a3a;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    h1 { 
+      color: #8b7355; 
+    }
+
+    .services-section {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .input-row {
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+      border: 1px solid #dcd2b4;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #e6ddc6;   
+      color: #3a3a3a;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #d6c7a1;   
+    }
+
+    ul { 
+      list-style: none; 
+      padding: 0; 
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+      background: #fdfcf7;  
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    li button {
+      background: #c4b28d;
+      color: white;
+    }
+
+    li button:hover {
+      background: #8b7355;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Verona.Eg</h1>
+    <p>Bags & Stainless Steel Accessories Top Quality and Affordable Prices✨</p>
+    <p>Premium materials at unbeatable prices💼</p>
+    <p>Fast delivery 2-4days🚚</p>
+    <p>Order now via DM📩</p>
+  </header>
+
+  <section class="services-section">
+    <h2>Our Products</h2>
+
+    <div class="input-row">
+      <input id="serviceInput" type="text" placeholder="Add a new product">
+      <button id="addServiceBtn">Add Product</button>
+    </div>
+
+    <p id="serviceCount">Total Products: 0</p>
+    <ul id="serviceList"></ul>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const serviceInput = document.getElementById('serviceInput');
+      const addBtn = document.getElementById('addServiceBtn');
+      const serviceList = document.getElementById('serviceList');
+      const serviceCount = document.getElementById('serviceCount');
+
+
+      let services = [
+        "Leather Handbag",
+        "Stainless Steel Bracelet",
+        "Minimalist Wallet"
+      ];
+
+
+      function renderServices() {
+        serviceList.innerHTML = "";
+        services.forEach((service, index) => {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.textContent = service;
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener('click', () => deleteService(index));
+
+          li.appendChild(span);
+          li.appendChild(deleteBtn);
+          serviceList.appendChild(li);
+        });
+
+        serviceCount.textContent = Total Products: ${services.length};
+      }
+
+      function addService() {
+        const value = serviceInput.value.trim();
+        if (value === "") {
+          alert("Please enter a product name!");
+          return;
+        }
+        services.push(value);
+        serviceInput.value = "";
+        renderServices();
+      }
+
+        function deleteService(index) {
+        services.splice(index, 1);
+        renderServices();
+      }
+
+
+      addBtn.addEventListener('click', addService);
+      serviceInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addService();
+      });
+
+    
+      renderServices();
+    });
+  </script>
+</body>
+</html>
